@@ -11,7 +11,7 @@
           <a
               :href="telegramLink"
               target="_blank"
-              class="flex-1 bg-blue-700 text-white font-bold py-3 rounded-lg text-lg transition flex items-center justify-center"
+              class="flex-1 bg-black text-white font-bold py-3 rounded-lg text-lg transition flex items-center justify-center"
           >
             &nbsp;В Telegram боті
             <svg xmlns="http://www.w3.org/2000/svg" class="ml-2 h-6 w-6" fill="none" viewBox="0 0 24 24"
@@ -27,7 +27,7 @@
             Продовжити на сайті
           </button>
         </div>
-        <div class="mt-4 text-sm text-orange-600 dark:text-gray-500">
+        <div class="mt-4 text-sm text-gray-600 dark:text-gray-500">
           *При оплаті через Telegram квиток буде відправлений прямо у мессенджер.
           <br>
           <br>
@@ -46,7 +46,7 @@
           </h2>
           <div v-for="order in myOrders" :key="order.reference">
             <NuxtLink :to="`/payment/${order.reference}`">
-              <div class="mx-auto text-white bg-red-600 rounded-xl overflow-hidden mt-5 p-5">
+              <div class="mx-auto text-white bg-black rounded-xl overflow-hidden mt-5 p-5">
                 <span>Замовлення #{{ order.reference }}</span><br/><br/>
                 <span>Квитків: <b>{{ order.qty }}</b></span><br/>
                 Натисніть щоб завантажити квитки
@@ -128,7 +128,7 @@
                       @click="removeFromCart(tariff)"
                       :style="{opacity: cartStore.cartTariffLoaderExist(tariff.reference) ? '0.5' : '1'}"
                       :disabled="cartStore.cartTariffLoaderExist(tariff.reference)"
-                      class="h-12 w-12 bg-red-600 text-white font-bold py-1 px-3 rounded-3xl">-
+                      class="h-12 w-12 bg-black text-white font-bold py-1 px-3 rounded-3xl">-
                   </button>
                   <img width="50" v-if="cartStore.cartTariffLoaderExist(tariff.reference)" src="/loader2.svg"/>
                   <input v-else :value="cartStore.getTariffQty(tariff.reference)" readonly
@@ -137,7 +137,7 @@
                       @click="addToCart(tariff)"
                       :style="{opacity: cartStore.cartTariffLoaderExist(tariff.reference) ? '0.5' : '1'}"
                       :disabled="cartStore.cartTariffLoaderExist(tariff.reference)"
-                      class="h-12 w-12 bg-green-700 hover:bg-green-400 text-white font-bold py-1 px-3 rounded-3xl">+
+                      class="h-12 w-12 bg-black hover:bg-gray-800 text-white font-bold py-1 px-3 rounded-3xl">+
                   </button>
                 </div>
               </div>
@@ -154,14 +154,14 @@
         <div v-if="eventStore.isSaleActive">
           <NuxtLink :to="`/order/${route.params.reference}`">
             <button
-                class="w-full bg-purple-700 hover:bg-purple-400 text-white font-bold py-3 px-6 rounded-lg">
+                class="w-full bg-black hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg">
               {{ $t('$APP.NEXT') }}: {{ cartStore.getTotalSum() }} {{ event.currency }}
             </button>
           </NuxtLink>
         </div>
         <div v-else>
           <button
-              class="w-full bg-purple-700 opacity-50 text-white font-bold py-3 px-6 rounded-lg">
+              class="w-full bg-black opacity-50 text-white font-bold py-3 px-6 rounded-lg">
             {{ $t('$APP_EVENT_SALE_NOT_AVAILABLE') }}
           </button>
         </div>

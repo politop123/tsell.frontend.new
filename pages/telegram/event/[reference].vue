@@ -26,7 +26,7 @@
                   @click="removeFromCart(tariff)"
                   :style="{ opacity: cartStore.cartTariffLoaderExist(tariff.reference) ? '0.5' : '1' }"
                   :disabled="cartStore.cartTariffLoaderExist(tariff.reference)"
-                  class="h-12 w-12 bg-red-600 text-white font-bold py-1 px-3 rounded-3xl"
+                  class="h-12 w-12 bg-black text-white font-bold py-1 px-3 rounded-3xl"
               >-</button>
 
               <img
@@ -46,7 +46,7 @@
                   @click="addToCart(tariff)"
                   :style="{ opacity: cartStore.cartTariffLoaderExist(tariff.reference) ? '0.5' : '1' }"
                   :disabled="cartStore.cartTariffLoaderExist(tariff.reference)"
-                  class="h-12 w-12 bg-green-700 hover:bg-green-400 text-white font-bold py-1 px-3 rounded-3xl"
+                  class="h-12 w-12 bg-black hover:bg-gray-800 text-white font-bold py-1 px-3 rounded-3xl"
               >+</button>
             </div>
           </div>
@@ -62,14 +62,14 @@
         <button
             v-if="eventStore.isSaleActive"
             @click="submitOrder"
-            class="w-full bg-purple-700 hover:bg-purple-400 text-white font-bold py-3 px-6 rounded-lg"
+            class="w-full bg-black hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg"
         >
           {{ $t('$APP.NEXT') }}: {{ cartStore.getTotalSum() }} {{ event.currency }}
         </button>
 
         <button
             v-else
-            class="w-full bg-purple-700 opacity-50 text-white font-bold py-3 px-6 rounded-lg"
+            class="w-full bg-black opacity-50 text-white font-bold py-3 px-6 rounded-lg"
             disabled
         >
           {{ $t('$APP.EVENT_SALE_NOT_AVAILABLE') }}
