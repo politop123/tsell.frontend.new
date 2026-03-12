@@ -1,8 +1,10 @@
 <template>
-  <NuxtLayout>
+  <UApp>
+    <NuxtLayout>
     <GlobalLoader />
     <NuxtPage />
   </NuxtLayout>
+  </UApp>
 </template>
 
 <script setup>

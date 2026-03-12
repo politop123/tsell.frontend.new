@@ -23,7 +23,7 @@
             </div>
             <h1 class="text-xl mt-5">{{ $t('$APP.PAYMENT_SUCCESS') }}</h1>
             <h3 class="text-xl mt-5">{{ $t('$APP.CURRENT_PAGE_URL') }}</h3>
-            <input readonly :value="fullUrl" class="w-full mt-1 p-3 text-xl border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"/>
+            <input readonly :value="fullUrl" class="w-full mt-1 p-3 text-xl border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent"/>
           </div>
           <div v-if="order.status === 'REFUND_PROGRESS'">
             <div class="flex justify-center mt-3">
@@ -58,13 +58,13 @@
                 <div class="mx-auto max-w-xs px-8">
                   <p class="text-base font-semibold text-white ">{{ $t('$APP.ALL_TICKETS') }}</p>
                   <a @click="downloadMerge(order.id)" v-if="order.merged_pdf_path">
-                    <button class="mt-5 bg-purple-700 hover:bg-purple-400 text-white font-bold py-3 px-6 rounded-lg">
+                    <button class="mt-5 bg-black hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg">
                       {{ $t('$APP.DOWNLOAD') }}
                     </button>
                   </a>
                   <button
                       v-else
-                      class="bg-purple-400 text-white font-bold py-1 px-8 rounded-lg">
+                      class="bg-gray-800 text-white font-bold py-1 px-8 rounded-lg">
                     <img width="40" src="/loader.svg" class="mx-auto"/>
                     {{ $t('$APP.PDF_GENERATE_PROGRESS') }}
                   </button>
@@ -84,26 +84,26 @@
 
                   <a v-if="item.qr_path && order.status === 'SUCCESS'" :href="'https://' + item.qr_path">
                     <button
-                        class="mt-5 bg-green-700 hover:bg-green-400 text-white font-bold py-3 px-6 rounded-lg">
+                        class="mt-5 bg-black hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg">
                       {{ $t('$APP.QR') }}
                     </button>
                   </a>
                   &nbsp;
                   <a v-if="item.qr_path && order.status === 'SUCCESS'" :href="'https://' + item.barcode_path">
                     <button
-                        class="mt-5 bg-orange-700 hover:bg-orange-400 text-white font-bold py-3 px-6 rounded-lg">
+                        class="mt-5 bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg">
                       {{ $t('$APP.BARCODE') }}
                     </button>
                   </a>
 
                   <a @click="downloadTicket(item.id)" v-if="item.pdf_path && order.status === 'SUCCESS'">
-                    <button class="mt-5 bg-purple-700 hover:bg-purple-400 text-white font-bold py-3 px-6 rounded-lg">
+                    <button class="mt-5 bg-black hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg">
                       {{ $t('$APP.DOWNLOAD') }}
                     </button>
                   </a>
                   <button
                       v-else
-                      class="bg-purple-400 text-white font-bold py-1 px-8 rounded-lg">
+                      class="bg-gray-800 text-white font-bold py-1 px-8 rounded-lg">
                     <img width="40" src="/loader.svg" class="mx-auto"/>
                     {{ $t('$APP.PDF_GENERATE_PROGRESS') }}
                   </button>

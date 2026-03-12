@@ -24,7 +24,7 @@
     <p>Ми можемо оновлювати цю політику. Усі зміни публікуються на цій сторінці.</p>
 
     <h2>6. Контакти</h2>
-    <p>Якщо у вас є запитання щодо цієї політики, звертайтесь на email: <a href="mailto:i.shevchhuuk@tsell.cc" class="text-blue-600">i.shevchhuuk@tsell.cc</a></p>
+    <p>Якщо у вас є запитання щодо цієї політики, звертайтесь на email: <a href="mailto:i.shevchhuuk@tsell.cc" class="text-black dark:text-white">i.shevchhuuk@tsell.cc</a></p>
   </div>
 </template>
 

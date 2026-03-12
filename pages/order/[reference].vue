@@ -17,35 +17,35 @@
           <h2 class="text-2xl font-bold mb-6 text-center text-gray-900 dark:text-gray-100">{{ $t('$APP.ORDER_DATA') }}</h2>
           <Form class="mt-5" @submit="onSubmit">
             <div class="mb-4">
-              <label for="name" class="block text-xl text-gray-700 dark:text-gray-300">{{ $t('$APP.CLIENT_NAME') }} <sup class="text-red-700 font-bold">*</sup></label>
+              <label for="name" class="block text-xl text-gray-700 dark:text-gray-300">{{ $t('$APP.CLIENT_NAME') }} <sup class="text-gray-700 dark:text-gray-300 font-bold">*</sup></label>
               <Field :rules="rules.titleRule"
                      v-bind:placeholder="$t('$APP.CLIENT_NAME')"
                      name="name"
                      type="text"
-                     class="w-full mt-1 p-3 text-xl border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"/>
-              <ErrorMessage class="text-red-700 font-bold" name="name" />
+                     class="w-full mt-1 p-3 text-xl border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent"/>
+              <ErrorMessage class="text-gray-700 dark:text-gray-300 font-bold" name="name" />
             </div>
 
             <div class="mb-4">
-              <label for="email" class="block text-xl text-gray-700 dark:text-gray-300">{{ $t('$APP.EMAIL') }} <sup class="text-red-700 font-bold">*</sup></label>
+              <label for="email" class="block text-xl text-gray-700 dark:text-gray-300">{{ $t('$APP.EMAIL') }} <sup class="text-gray-700 dark:text-gray-300 font-bold">*</sup></label>
               <Field :rules="rules.emailRule"
                      v-bind:placeholder="$t('$APP.EMAIL')"
                      name="email"
                      type="email"
-                     class="w-full mt-1 p-3 text-xl border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"/>
-              <ErrorMessage class="text-red-700 font-bold" name="email" />
+                     class="w-full mt-1 p-3 text-xl border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent"/>
+              <ErrorMessage class="text-gray-700 dark:text-gray-300 font-bold" name="email" />
             </div>
 
             <div class="flex space-x-4 mb-6">
               <div class="flex-1">
-                <label for="phone" class="block text-xl text-gray-700 dark:text-gray-300">{{ $t('$APP.PHONE') }} <sup class="text-red-700 font-bold">*</sup></label>
+                <label for="phone" class="block text-xl text-gray-700 dark:text-gray-300">{{ $t('$APP.PHONE') }} <sup class="text-gray-700 dark:text-gray-300 font-bold">*</sup></label>
                 <Field :rules="rules.phoneRule"
                        placeholder="380xxxxxxxxx"
                        name="phone"
                        type="tel"
                        v-maska="'380#########'"
-                       class="w-full mt-1 p-3 text-xl border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"/>
-                <ErrorMessage class="text-red-700 font-bold" name="phone" />
+                       class="w-full mt-1 p-3 text-xl border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent"/>
+                <ErrorMessage class="text-gray-700 dark:text-gray-300 font-bold" name="phone" />
               </div>
             </div>
 
@@ -57,22 +57,22 @@
                   :placeholder="$t('$APP.PROMO_CODE_PLACEHOLDER')"
                   type="text"
                   autocomplete="off"
-                  class="w-full mt-1 p-3 text-xl border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"
+                  class="w-full mt-1 p-3 text-xl border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent"
                   @blur="handlePromoBlur"
               />
 
               <p v-if="promoStatus === 'checking'" class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-300">
                 {{ $t('$APP.PROMO_CODE_CHECKING') }}
               </p>
-              <p v-else-if="promoStatus === 'invalid'" class="mt-2 text-sm font-medium text-red-700">
+              <p v-else-if="promoStatus === 'invalid'" class="mt-2 text-sm font-medium text-gray-700 dark:text-gray-300">
                 {{ promoError || $t('$APP.PROMO_CODE_INVALID') }}
               </p>
-              <p v-else-if="promoStatus === 'error'" class="mt-2 text-sm font-medium text-red-700">
+              <p v-else-if="promoStatus === 'error'" class="mt-2 text-sm font-medium text-gray-700 dark:text-gray-300">
                 {{ promoError || $t('$APP.PROMO_CODE_CHECK_ERROR') }}
               </p>
               <div
                   v-else-if="promoStatus === 'valid'"
-                  class="mt-3 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-900 dark:border-green-800 dark:bg-green-950 dark:text-green-100"
+                  class="mt-3 rounded-lg border border-gray-300 bg-gray-100 p-3 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
               >
                 <p class="font-semibold">{{ $t('$APP.PROMO_CODE_VALID') }}</p>
                 <p>{{ $t('$APP.DISCOUNT_PERCENT') }}: {{ promoDiscountPercent }}%</p>
@@ -91,13 +91,13 @@
                     v-model="rulesAccept"
                 />
                 <label for="terms" class="text-gray-700" v-if="gtmId == 'GTM-KS5P8FQ'">
-                  Я приймаю <a :href="`/rules/azp`" class="text-purple-500" target="_blank">договір публічної оферти</a> та <a :href="`/rules/${$i18n.locale}`" class="text-purple-500" target="_blank">{{ $t('$APP.RULES1') }}</a>
+                  Я приймаю <a :href="`/rules/azp`" class="text-black dark:text-white underline underline-offset-4" target="_blank">договір публічної оферти</a> та <a :href="`/rules/${$i18n.locale}`" class="text-black dark:text-white underline underline-offset-4" target="_blank">{{ $t('$APP.RULES1') }}</a>
                 </label>
                 <label for="terms" class="text-gray-700" v-else>
-                  {{ $t('$APP.ME_ACCEPT') }} <a :href="`/rules/${$i18n.locale}`" class="text-purple-500" target="_blank">{{ $t('$APP.RULES') }}</a>
+                  {{ $t('$APP.ME_ACCEPT') }} <a :href="`/rules/${$i18n.locale}`" class="text-black dark:text-white underline underline-offset-4" target="_blank">{{ $t('$APP.RULES') }}</a>
                 </label>
               </div>
-              <ErrorMessage class="text-red-700 font-bold" name="terms"/>
+              <ErrorMessage class="text-gray-700 dark:text-gray-300 font-bold" name="terms"/>
             </div>
 
             <div class="flex justify-between">
@@ -105,7 +105,7 @@
                   :style="{ opacity: isPaymentLoader ? '0.5' : '1' }"
                   :disabled="isPaymentLoader"
                   type="submit"
-                  class="w-full bg-purple-700 hover:bg-purple-400 text-white font-bold py-3 px-6 mt-5 rounded-lg flex items-center justify-center gap-2"
+                  class="w-full bg-black hover:bg-gray-800 text-white font-bold py-3 px-6 mt-5 rounded-lg flex items-center justify-center gap-2"
               >
                 <span>
                   {{ $t('$APP.PAYMENT') }}: {{ paymentTotal }} {{ event.currency }} ({{ currentExpired }})

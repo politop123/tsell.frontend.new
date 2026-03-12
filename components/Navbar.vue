@@ -1,53 +1,34 @@
 <template>
-  <nav class="dark:bg-gray-900 bg-white p-3">
-    <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
-      <div class="relative flex h-auto items-center justify-between">
-        <div>
-          <div class="flex flex-shrink-0 items-center">
-            <div v-if="themeStore.pageLoader">
-              <LogoSkeleton/>
-            </div>
-            <div v-else>
-              <img class="p-2 rounded-xl h-auto w-20" v-bind:src="themeStore.getLogo()">
-            </div>
-          </div>
+  <nav class="sticky top-3 z-30 mb-6 rounded-2xl border border-gray-200 bg-white/80 p-3 shadow-sm backdrop-blur dark:border-gray-800 dark:bg-gray-950/85">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-2 sm:px-4">
+      <div class="flex items-center">
+        <div v-if="themeStore.pageLoader">
+          <LogoSkeleton />
         </div>
-        <div class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
-          <div class="relative ml-3">
-            <div>
-              <div v-if="themeStore.pageLoader">
-                <ButtonSkeleton/>
-              </div>
-              <div v-else>
-                <!--<button aria-label="Notifiy"
-                        class="bg-gray-200 dark:text-black text-white rounded-xl p-2">
-                  <img style="height:30px;" src="/notify.svg"/>
-                  <ColorScheme>
-                  </ColorScheme>
-                </button>-->
-                &nbsp;
-                <button aria-label="Color Mode"
-                        class="bg-gray-200 dark:text-black text-white rounded-xl p-2"
-                        @click="changeColor">
-                  <img style="height:30px;" src="/color_mode.svg"/>
-                  <ColorScheme>
-                  </ColorScheme>
-                </button>
-              </div>
-            </div>
-          </div>
+        <img v-else class="h-auto w-24 rounded-xl border border-gray-200 p-2 dark:border-gray-800" :src="themeStore.getLogo()" alt="Logo" />
+      </div>
+
+      <div>
+        <div v-if="themeStore.pageLoader">
+          <ButtonSkeleton />
         </div>
+        <button v-else aria-label="Color Mode" class="mono-btn-muted flex items-center gap-2" @click="changeColor">
+          <img style="height: 24px" src="/color_mode.svg" alt="theme" />
+          <span class="text-sm">Theme</span>
+          <ColorScheme />
+        </button>
       </div>
     </div>
   </nav>
 </template>
 
 <script setup lang="ts">
-import {useThemeStore} from "~/store/theme";
+import { useThemeStore } from "~/store/theme";
 import LogoSkeleton from "~/components/skeleton/LogoSkeleton.vue";
 import ButtonSkeleton from "~/components/skeleton/ButtonSkeleton.vue";
 
 const colorMode = useColorMode();
 const themeStore = useThemeStore();
-const changeColor = () => (colorMode.preference = (colorMode.value === 'light' ? 'dark' : 'light'))
+const changeColor = () =>
+  (colorMode.preference = colorMode.value === "light" ? "dark" : "light");
 </script>

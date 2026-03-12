@@ -1,3 +1,43 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-white text-black antialiased dark:bg-black dark:text-white;
+    background-image: radial-gradient(circle at top, rgba(120, 120, 120, 0.12), transparent 35%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-2xl border border-gray-200 bg-white/90 shadow-sm backdrop-blur dark:border-gray-800 dark:bg-gray-950/90;
+  }
+
+  .mono-btn {
+    @apply rounded-xl border border-black bg-black px-4 py-2 font-semibold text-white transition-all duration-200 hover:bg-gray-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-gray-200;
+  }
+
+  .mono-btn-muted {
+    @apply rounded-xl border border-gray-300 bg-white px-4 py-2 font-semibold text-black transition-all duration-200 hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:hover:bg-gray-800;
+  }
+
+  .mono-input {
+    @apply w-full rounded-xl border border-gray-300 bg-white/80 p-3 shadow-sm transition focus:border-black focus:outline-none focus:ring-2 focus:ring-gray-500 dark:border-gray-700 dark:bg-gray-900 dark:focus:border-white;
+  }
+}
