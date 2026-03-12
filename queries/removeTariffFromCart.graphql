@@ -1,0 +1,8 @@
+mutation RemoveTariffFromCart($clientToken: String!, $tariffReference: String!) {
+    removeFromCart(clientToken: $clientToken, tariffReference: $tariffReference ) {
+        ... on CartCreateSchemaResponse {
+            __typename
+            success
+        }
+    }
+}

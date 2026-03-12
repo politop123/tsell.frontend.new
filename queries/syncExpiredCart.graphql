@@ -1,0 +1,8 @@
+mutation SyncExpiredCart($clientToken: String!, $eventReference: String!) {
+    syncExpiredCart(clientToken: $clientToken, eventReference: $eventReference ) {
+        ... on CartSchemaResponse {
+            __typename
+            success
+        }
+    }
+}

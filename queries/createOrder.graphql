@@ -1,0 +1,17 @@
+mutation CreateOrder(
+    $clientToken: String!,
+    $eventReference: String !,
+    $name: String!, $email:
+    String!,
+    $phone: String!) {
+    createOrder(clientToken: $clientToken,
+        eventReference: $eventReference,
+        name: $name,
+        email: $email,
+        phone: $phone
+    ) {
+        ... on CreateOrderSchemaResponse {
+            paymentLink
+        }
+    }
+}

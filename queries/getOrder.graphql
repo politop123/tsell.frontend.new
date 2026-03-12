@@ -1,0 +1,13 @@
+query GetOrder($orderReference: String!) {
+    getOrder(orderReference: $orderReference) {
+        status
+        eventReference
+        isEmailSent
+        items {
+            barcodePath
+            pdfPath
+            qrPath
+            number
+        }
+    }
+}

@@ -1,0 +1,8 @@
+mutation GetClientToken($eventReference: String!) {
+    getClientToken(eventReference: $eventReference) {
+        ... on ClientResponseSchema {
+            __typename
+            token
+        }
+    }
+}

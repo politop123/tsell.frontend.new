@@ -1,0 +1,8 @@
+mutation AddTariffToCart($clientToken: String!, $tariffReference: String!) {
+    addTariffToCart(clientToken: $clientToken, tariffReference: $tariffReference ) {
+        ... on CartCreateSchemaResponse {
+            __typename
+            success
+        }
+    }
+}

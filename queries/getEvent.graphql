@@ -1,0 +1,20 @@
+query GetEvent($clientToken: String!, $eventReference: String!) {
+    getEvent(clientToken: $clientToken, eventReference: $eventReference) {
+        description
+        currency
+        cover
+        startAt
+        endAt
+        sellStartAt
+        sellEndAt
+        title
+        endAt
+        tariffs {
+            price
+            reference
+            title
+            sellStartAt
+            sellEndAt
+        }
+    }
+}

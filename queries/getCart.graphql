@@ -1,0 +1,11 @@
+query GetCart($clientToken: String!, $eventReference: String!) {
+    getCart(clientToken: $clientToken, eventReference: $eventReference) {
+        expiredAt
+        items {
+            price
+            tariff {
+                reference
+            }
+        }
+    }
+}

@@ -1,0 +1,6 @@
+query GetTheme($eventReference: String!) {
+    getTheme(eventReference: $eventReference) {
+        logo
+        language
+    }
+}
